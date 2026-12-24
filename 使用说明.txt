@@ -1,0 +1,13 @@
+Christmas_Tree.html 是可直接打开、单独发送的完整网页，无需其他文件。
+
+src 和 tests 保存源码及测试，backups 中的 ZIP 保存清理前的代码和旧版本。
+圣诞树示例图片.jpg 是设计参考图。
+
+本地依赖已清理，需要继续开发时在当前文件夹运行
+npm ci
+npm run dev
+
+重新生成可分享网页时运行
+npm run build
+
+构建会更新根目录的 Christmas_Tree.html，同时在 dist 中生成副本。

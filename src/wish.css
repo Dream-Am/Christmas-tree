@@ -1,0 +1,127 @@
+@font-face {
+  font-family:"Cormorant Garamond";
+  src:url("./cormorant-title.woff2?inline") format("woff2");
+  font-style:normal;
+  font-weight:500;
+  font-display:swap;
+}
+body:has(#wish) {overflow:hidden}
+#wish {
+  position:fixed; inset:0; z-index:3; overflow:hidden;
+  color:#eef8ff; font-family:Georgia,"Times New Roman",serif; text-align:center;
+  -webkit-tap-highlight-color:transparent;
+}
+#wish * { box-sizing:border-box }
+#wish [hidden] { display:none }
+#wish .sparks { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+#wish .sheet {
+  position:absolute; left:0; top:var(--viewY,0px); width:100%; height:var(--viewH,100%);
+  display:flex; flex-direction:column; align-items:center; overflow:auto; overscroll-behavior:contain;
+  padding:calc(var(--top) + 14px) var(--side) calc(var(--bottom) + 10px);
+}
+#wish .letter {
+  position:relative; width:min(478px,90%); flex:none; margin:auto 0 0;
+  padding:30px 40px 22px; border-radius:28px; border:1px solid #a7d6ff66;
+  background:var(--wash-paper) center / 100% 100% no-repeat;
+  box-shadow:inset 0 1px 2px #d3edff36,inset 0 0 44px #588fff12,
+             0 24px 70px #00091e52,0 0 55px #4385f423;
+}
+#wish .letter::before {
+  content:""; position:absolute; inset:6px; pointer-events:none;
+  border-radius:22px; background:
+    radial-gradient(circle at 16% 11%,#d3f5ff8c 0.7px,transparent 1.4px),
+    radial-gradient(circle at 88% 25%,#d3f5ff77 0.9px,transparent 1.5px),
+    radial-gradient(circle at 11% 32%,#bedaff66 .7px,transparent 1.4px),
+    radial-gradient(circle at 80% 7%,#96d6ff9e .7px,transparent 1.4px);
+}
+#wish .ornament {display:flex; align-items:center; justify-content:center; color:#e3f6ff}
+#wish .ornament svg {width:74px; filter:drop-shadow(0 0 5px #89cdff) drop-shadow(0 0 13px #4f99ff)}
+#wish .ornament::before,#wish .ornament::after {
+  content:""; height:1px; width:23%; background:var(--wash-line) center / 100% 100% no-repeat;
+}
+#wish .ornament::after { transform:scaleX(-1) }
+#wish h1,#wish h2 {
+  margin:8px 0 7px; font-weight:400; font-size:clamp(35px,5.6vmin,50px); line-height:1.15;
+  letter-spacing:.015em; text-shadow:0 0 14px #a2d7ff72,0 0 36px #4c94fb77;
+}
+#wish h1 {
+  font-family:"Cormorant Garamond",Baskerville,"Baskerville Old Face","Palatino Linotype",Georgia,serif;
+  font-weight:500; letter-spacing:.018em; text-shadow:0 0 12px #a2d7ff59,0 0 30px #4c94fb63;
+}
+#wish .sub { color:#bfd7f3; font-size:17px; font-style:italic; letter-spacing:.024em; line-height:1.45 }
+#wish textarea {
+  display:block; resize:none; width:100%; height:144px; margin:28px 0 24px; padding:16px 18px;
+  border:1px solid #a4cdff46; border-radius:16px; outline:0; box-shadow:inset 0 2px 15px #030c2444;
+  background:#020e2361; color:#eef9ff; caret-color:white; font:18px/28px Georgia,'Times New Roman',serif;
+  white-space:pre-wrap; overflow-wrap:anywhere; scrollbar-width:thin; scrollbar-color:#75a6d944 transparent;
+  transition:border-color .32s,box-shadow .32s,text-shadow .32s;
+}
+#wish textarea::placeholder { color:#97b2d0; font-style:italic }
+#wish textarea:focus { border-color:#aedbff9c; box-shadow:0 0 18px #83b9ff1f,inset 0 0 18px #0d2f5552 }
+#wish textarea[aria-invalid=true] { border-color:#e3f6ff; box-shadow:0 0 22px #98d2ff77 }
+#wish button {
+  min-height:44px; padding:0 18px; border:0; background:none; color:#bdd4ee; font:16px Georgia,serif;
+  letter-spacing:.038em; cursor:pointer; touch-action:manipulation; border-radius:40px;
+  transition:color .3s,filter .3s,transform .3s;
+}
+#wish button:hover { color:white; filter:brightness(1.2) }
+#wish button:active { transform:scale(.98) }
+#wish #send {
+  display:block; width:82%; min-height:52px; margin:auto; font-size:19px; color:#f3fbff;
+  border:1px solid #c5e8ffad; text-shadow:0 1px 9px #96caff;
+  background:var(--wash-send) center / 100% 100% no-repeat;
+  box-shadow:0 0 24px #398cff35,inset 0 1px 7px #c3ebff36,inset 0 -5px 21px #5999ff26;
+}
+#wish #send span { display:inline-block; margin-left:4px; font-family:"Segoe UI Symbol",serif; color:#d6f2ff }
+#wish #skip { margin-top:6px }
+#wish #return {
+  flex:none; display:flex; align-items:center; gap:11px; margin:15px auto auto;
+  color:#aac3df; font-size:15px; letter-spacing:.035em; text-shadow:0 0 8px #001029;
+}
+#wish #return span { width:18px; height:1px; background:currentColor; position:relative }
+#wish #return span::before { content:""; position:absolute; top:-3px; left:0; width:6px; height:6px; border:solid currentColor; border-width:1px 0 0 1px; transform:rotate(-45deg) }
+#wish .blessing {position:absolute; top:var(--message); width:100%; left:0; transform:translateY(-50%) }
+#wish h2 { margin:0 0 .24em; font-size:min(5.1vh,6.45vw,54px); white-space:nowrap }
+#wish .blessing .sub { font-size:clamp(14px,min(2.6vh,4.4vw),23px); color:#c7e2ff; text-shadow:0 0 14px #8ccbff78 }
+#wish.finished #return { position:absolute; margin:0; bottom:calc(var(--bottom) + 1.8vh) }
+#wish.finished .letter { display:none }
+#wish[data-state=WISH_SENDING] textarea { text-shadow:0 0 8px #97dbff,0 0 16px #87bdff }
+@media(max-width:600px) {
+  #wish .letter {padding:26px 22px 15px; border-radius:24px}
+  #wish .sub {font-size:clamp(14px,4vw,17px)}
+  #wish textarea { height:clamp(118px,19vh,176px); font:17px/26px Georgia,serif; margin:23px 0; padding:14px }
+  #wish #send { width:93%; font-size:18px; min-height:50px }
+  #wish .ornament svg {width:68px}
+  #wish #return {font-size:14px}
+}
+#wish.compact .sheet {padding-block:calc(var(--top) + 5px) calc(var(--bottom) + 4px)}
+#wish.compact .letter {padding:14px 20px 10px; border-radius:20px; width:min(520px,91%)}
+#wish.compact .ornament { display:none }
+#wish.compact h1 { font-size:28px; margin:0 0 3px }
+#wish.compact .sub { font-size:14px }
+#wish.compact textarea { height:clamp(78px,calc(var(--viewH) - 244px),116px); margin:12px 0; padding:10px 13px; font:16px/24px Georgia,serif }
+#wish.compact .actions {display:flex;align-items:center;justify-content:center}
+#wish.compact #send { width:auto; flex:1; font-size:16px; min-height:44px }
+#wish.compact #skip {margin:0}
+#wish.compact #return {margin-top:0}
+#wish.tiny .letter {padding:9px 15px}
+#wish.tiny h1,#wish.tiny .letter .sub {display:none}
+#wish.tiny textarea {margin:0 0 5px; height:68px}
+@media(max-height:520px) {
+  #wish.finished #return {bottom:var(--bottom); font-size:13px}
+  #wish.finished h2 {font-size:min(5.7vh,5.8vw)}
+}
+@media(prefers-reduced-motion:reduce) {
+  #wish * {transition:none!important}
+}
+#wish textarea,#wish.compact textarea,#wish .echo {
+  font-family:Georgia,"Times New Roman","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  line-break:auto; word-break:normal; overflow-wrap:anywhere; white-space:pre-wrap;
+}
+#wish .echo {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:min(82%,740px); line-height:1.65; color:#f1faff;
+  text-shadow:0 0 12px #b0dfff7d,0 0 31px #488dffa1;
+  pointer-events:none; overflow:hidden; text-wrap:balance;
+}
+#wish[data-state=WISH_ECHO] .letter,#wish[data-state=WISH_ECHO] #return {display:none}
